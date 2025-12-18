@@ -1,0 +1,61 @@
+<div class="page-header">
+    <h1>All Tickets</h1>
+    <div class="filters">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+            <input type="text" nz-input placeholder="Search title..." [(ngModel)]="searchQuery"
+                (ngModelChange)="applyFilters()" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+            <span nz-icon nzType="search"></span>
+        </ng-template>
+
+        <nz-select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()" nzPlaceHolder="Filter by Status"
+            style="width: 150px;">
+            <nz-option nzValue="" nzLabel="All Statuses"></nz-option>
+            <nz-option nzValue="OPEN" nzLabel="Open"></nz-option>
+            <nz-option nzValue="IN_PROGRESS" nzLabel="In Progress"></nz-option>
+            <nz-option nzValue="RESOLVED" nzLabel="Resolved"></nz-option>
+        </nz-select>
+
+        <nz-select [(ngModel)]="priorityFilter" (ngModelChange)="applyFilters()" nzPlaceHolder="Filter by Priority"
+            style="width: 150px;">
+            <nz-option nzValue="" nzLabel="All Priorities"></nz-option>
+            <nz-option nzValue="High" nzLabel="High"></nz-option>
+            <nz-option nzValue="Medium" nzLabel="Medium"></nz-option>
+            <nz-option nzValue="Low" nzLabel="Low"></nz-option>
+        </nz-select>
+    </div>
+</div>
+
+<nz-table #basicTable [nzData]="filteredTickets" [nzLoading]="loading">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Created By</th>
+            <th>Assigned To</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of basicTable.data">
+            <td>#{{ data.id }}</td>
+            <td>{{ data.title }}</td>
+            <td>{{ data.creatorName }}</td>
+            <td>{{ data.assignedToName || 'Unassigned' }}</td>
+            <td>
+                <nz-tag [nzColor]="getPriorityColor(data.priority)">{{ data.priority }}</nz-tag>
+            </td>
+            <td>
+                <nz-tag [nzColor]="getStatusColor(data.status)">{{ data.status }}</nz-tag>
+            </td>
+            <td>{{ data.createdAt | date:'shortDate' }}</td>
+            <td>
+                <a [routerLink]="['/support/ticket', data.id]" nz-button nzType="link">View / Manage</a>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>

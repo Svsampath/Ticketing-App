@@ -1,0 +1,21 @@
+.center-container {
+    display: flex;
+    justify-content: center;
+    padding-top: 24px;
+}
+
+nz-card {
+    width: 100%;
+    max-width: 800px;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+nz-form-label {
+    font-weight: 500;
+}

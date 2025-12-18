@@ -1,0 +1,31 @@
+<div class="page-header">
+    <h1>Support Inbox</h1>
+    <p class="subtitle">Unassigned Tickets needing attention</p>
+</div>
+
+<nz-table #basicTable [nzData]="tickets" [nzLoading]="loading">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Created By</th>
+            <th>Priority</th>
+            <th>Created At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of basicTable.data">
+            <td>#{{ data.id }}</td>
+            <td>{{ data.title }}</td>
+            <td>{{ data.creatorName }}</td>
+            <td>
+                <nz-tag [nzColor]="getPriorityColor(data.priority)">{{ data.priority }}</nz-tag>
+            </td>
+            <td>{{ data.createdAt | date:'short' }}</td>
+            <td>
+                <button nz-button nzType="primary" nzSize="small" (click)="assignToMe(data.id)">Assign to Me</button>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>

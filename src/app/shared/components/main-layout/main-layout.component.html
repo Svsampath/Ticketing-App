@@ -1,0 +1,82 @@
+<nz-layout class="app-layout">
+    <nz-sider class="menu-sidebar" nzCollapsible nzBreakpoint="lg" nzWidth="256px" [nzCollapsed]="isCollapsed()"
+        (nzCollapsedChange)="isCollapsed.set($event)" [nzTrigger]="null">
+        <div class="sidebar-logo">
+            <a routerLink="/">
+                <img src="https://ng.ant.design/assets/img/logo.svg" alt="logo">
+                <h1 *ngIf="!isCollapsed()">Ticketing</h1>
+            </a>
+        </div>
+        <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed()">
+            @if (isEndUser()) {
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/enduser/create-ticket">
+                    <span nz-icon nzType="plus-circle"></span>
+                    <span>Create Ticket</span>
+                </a>
+            </li>
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/enduser/my-tickets">
+                    <span nz-icon nzType="unordered-list"></span>
+                    <span>My Tickets</span>
+                </a>
+            </li>
+            } @else {
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/support/dashboard">
+                    <span nz-icon nzType="dashboard"></span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/support/inbox">
+                    <span nz-icon nzType="inbox"></span>
+                    <span>Inbox</span>
+                </a>
+            </li>
+            <!-- New Admin Ticket Module -->
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/support/tickets">
+                    <span nz-icon nzType="container"></span>
+                    <span>All Tickets</span>
+                </a>
+            </li>
+            }
+        </ul>
+    </nz-sider>
+    <nz-layout>
+        <nz-header>
+            <div class="header-content">
+                <span class="trigger" nz-icon [nzType]="isCollapsed() ? 'menu-unfold' : 'menu-fold'"
+                    (click)="toggleCollapsed()"></span>
+                <div class="user-profile">
+                    <a nz-dropdown [nzDropdownMenu]="menu">
+                        <nz-avatar [nzSrc]="currentUser()?.avatar" [nzText]="currentUser()?.username"
+                            nzSize="small"></nz-avatar>
+                        <span class="username">{{ currentUser()?.fullName }}</span>
+                        <span nz-icon nzType="down"></span>
+                    </a>
+                    <nz-dropdown-menu #menu="nzDropdownMenu">
+                        <ul nz-menu nzSelectable>
+                            <li nz-menu-item (click)="logout()">
+                                <span nz-icon nzType="logout"></span> Logout
+                            </li>
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+            </div>
+        </nz-header>
+        <nz-content>
+            <div class="inner-content">
+                <router-outlet></router-outlet>
+            </div>
+        </nz-content>
+    </nz-layout>
+
+    <!-- Floating Help Button -->
+    <button *ngIf="isEndUser()" nz-button nzType="primary" nzShape="circle" nzSize="large" class="floating-help-btn"
+        (click)="openQuickTicket()" nz-tooltip nzTooltipTitle="Quick Ticket">
+        <span nz-icon nzType="question-circle" nzTheme="outline"></span>
+    </button>
+
+</nz-layout>

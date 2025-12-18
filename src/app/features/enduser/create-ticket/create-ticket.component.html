@@ -1,0 +1,68 @@
+<div class="center-container">
+    <nz-card nzTitle="Create New Ticket" [nzExtra]="extraTemplate">
+        <form nz-form [formGroup]="ticketForm" (ngSubmit)="submitForm()">
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="7" [nzXs]="24" nzRequired nzFor="title">
+                    <span nz-icon nzType="tag" nzTheme="outline" style="margin-right: 8px;"></span> Title
+                </nz-form-label>
+                <nz-form-control [nzSm]="17" [nzXs]="24" nzErrorTip="Please input the title!">
+                    <input nz-input formControlName="title" id="title" placeholder="Brief summary of the issue" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="7" [nzXs]="24" nzFor="description" nzRequired>
+                    <span nz-icon nzType="file-text" nzTheme="outline" style="margin-right: 8px;"></span> Description
+                </nz-form-label>
+                <nz-form-control [nzSm]="17" [nzXs]="24" nzErrorTip="Please input the description!">
+                    <textarea nz-input formControlName="description" id="description" rows="4"
+                        placeholder="Detailed description..."></textarea>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="24">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="7" [nzXs]="24" nzRequired nzFor="priority">
+                            <span nz-icon nzType="up-circle" nzTheme="outline" style="margin-right: 8px;"></span>
+                            Priority
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="17" [nzXs]="24">
+                            <nz-select formControlName="priority" id="priority" nzPlaceHolder="Select Priority">
+                                <nz-option nzValue="Low" nzLabel="Low"></nz-option>
+                                <nz-option nzValue="Medium" nzLabel="Medium"></nz-option>
+                                <nz-option nzValue="High" nzLabel="High"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="24">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="7" [nzXs]="24">
+                            <span nz-icon nzType="unordered-list" nzTheme="outline" style="margin-right: 8px;"></span>
+                            Status
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="17" [nzXs]="24">
+                            <input nz-input [disabled]="true" value="Open"
+                                style="background-color: #f5f5f5; color: rgba(0,0,0,0.25); cursor: not-allowed;" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button nz-button nzType="primary" [nzLoading]="isSubmitting">
+                    <span nz-icon nzType="send"></span> Submit
+                </button>
+                <button nz-button nzType="default" type="button" (click)="resetForm()">
+                    <span nz-icon nzType="close-circle"></span> Reset
+                </button>
+            </div>
+
+        </form>
+    </nz-card>
+</div>
+<ng-template #extraTemplate>
+    <p class="text-secondary">Please provide as much detail as possible.</p>
+</ng-template>

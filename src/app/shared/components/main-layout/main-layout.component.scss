@@ -1,0 +1,122 @@
+.app-layout {
+    height: 100vh;
+}
+
+// Ensure the inner layout fills the screen and scrolls properly
+nz-layout {
+    height: 100%;
+
+    nz-content {
+        overflow-y: auto;
+    }
+}
+
+.menu-sidebar {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    box-shadow: 2px 0 6px rgba(0, 21, 41, .35);
+}
+
+.sidebar-logo {
+    position: relative;
+    height: 64px;
+    padding-left: 24px;
+    overflow: hidden;
+    line-height: 64px;
+    background: #001529;
+    transition: all .3s;
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    img {
+        display: inline-block;
+        height: 32px;
+        width: 32px;
+        vertical-align: middle;
+    }
+
+    h1 {
+        display: inline-block;
+        margin: 0;
+        color: #fff;
+        font-weight: 600;
+        font-size: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif;
+        vertical-align: middle;
+        animation: fade-in 0.3s;
+    }
+}
+
+nz-header {
+    background: #fff;
+    padding: 0;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
+    z-index: 1;
+}
+
+.trigger {
+    font-size: 18px;
+    line-height: 64px;
+    padding: 0 24px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.trigger:hover {
+    color: #1890ff;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding-right: 24px;
+}
+
+.user-profile {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.username {
+    margin: 0 8px;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.inner-content {
+    padding: 24px;
+    min-height: 100%;
+    background: #f0f2f5;
+}
+
+.floating-help-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    span {
+        font-size: 24px;
+    }
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

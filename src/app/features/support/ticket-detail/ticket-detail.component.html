@@ -1,0 +1,85 @@
+<div style="margin-bottom: 24px;">
+    <button nz-button nzType="default" (click)="goBack()">Back</button>
+</div>
+
+<nz-card [nzTitle]="'Ticket #' + ticket?.id" [nzExtra]="extraTemplate" [nzLoading]="!ticket">
+    <nz-descriptions [nzColumn]="2" nzBordered>
+        <nz-descriptions-item nzTitle="Title" [nzSpan]="2">{{ ticket?.title }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Created By">{{ ticket?.creatorName }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Created At">{{ ticket?.createdAt | date:'short' }}</nz-descriptions-item>
+
+        <nz-descriptions-item nzTitle="Status">
+            <ng-container *ngIf="isSupport; else readOnlyStatus">
+                <nz-select [(ngModel)]="currentStatus" (ngModelChange)="updateStatus()" style="width: 150px;">
+                    <nz-option nzValue="OPEN" nzLabel="OPEN"></nz-option>
+                    <nz-option nzValue="IN_PROGRESS" nzLabel="IN_PROGRESS"></nz-option>
+                    <nz-option nzValue="RESOLVED" nzLabel="RESOLVED"></nz-option>
+                </nz-select>
+            </ng-container>
+            <ng-template #readOnlyStatus>
+                <nz-tag [nzColor]="getStatusColor(ticket?.status)">{{ ticket?.status }}</nz-tag>
+            </ng-template>
+        </nz-descriptions-item>
+
+        <nz-descriptions-item nzTitle="Priority">
+            <ng-container *ngIf="isSupport; else readOnlyPriority">
+                <nz-select [(ngModel)]="currentPriority" [nzDisabled]="true" style="width: 150px;"
+                    nzPlaceHolder="Priority">
+                    <nz-option nzValue="Low" nzLabel="Low"></nz-option>
+                    <nz-option nzValue="Medium" nzLabel="Medium"></nz-option>
+                    <nz-option nzValue="High" nzLabel="High"></nz-option>
+                </nz-select>
+            </ng-container>
+            <ng-template #readOnlyPriority>
+                <nz-tag [nzColor]="getPriorityColor(ticket?.priority)">{{ ticket?.priority }}</nz-tag>
+            </ng-template>
+        </nz-descriptions-item>
+
+        <nz-descriptions-item nzTitle="Description" [nzSpan]="2">
+            {{ ticket?.description }}
+        </nz-descriptions-item>
+    </nz-descriptions>
+</nz-card>
+<ng-template #extraTemplate>
+    <span *ngIf="ticket?.assignedToName">Assigned to: {{ ticket?.assignedToName }}</span>
+    <span *ngIf="!ticket?.assignedToName">Unassigned</span>
+</ng-template>
+
+<div style="margin-top: 24px;" class="comments-section">
+    <h3>Conversation History</h3>
+
+    <nz-list [nzDataSource]="displayComments" [nzRenderItem]="item" [nzItemLayout]="'horizontal'">
+        <ng-template #item let-item>
+            <nz-comment [nzAuthor]="item.authorName" [nzDatetime]="(item.createdAt | date:'short') ?? ''">
+                <nz-avatar nz-comment-avatar [nzText]="(item.authorName && item.authorName[0]) || 'U'"
+                    style="background-color: #87d068;"></nz-avatar>
+                <nz-comment-content>
+                    <p>
+                        <nz-tag *ngIf="item.isInternal" [nzColor]="'red'">Internal</nz-tag>
+                        {{ item.content }}
+                    </p>
+                </nz-comment-content>
+            </nz-comment>
+        </ng-template>
+    </nz-list>
+
+    <div class="add-comment" *ngIf="canComment">
+        <nz-comment>
+            <nz-avatar nz-comment-avatar nzIcon="user" style="background-color: #1890ff;"></nz-avatar>
+            <nz-comment-content>
+                <nz-form-item>
+                    <textarea nz-input rows="4" [(ngModel)]="newComment" placeholder="Write a response..."></textarea>
+                </nz-form-item>
+                <nz-form-item>
+                    <label nz-checkbox [(ngModel)]="isInternal" *ngIf="isSupport">Internal Note</label>
+                </nz-form-item>
+                <nz-form-item>
+                    <button nz-button nzType="primary" [nzLoading]="submittingComment" [disabled]="!newComment"
+                        (click)="submitComment()">
+                        Add Comment
+                    </button>
+                </nz-form-item>
+            </nz-comment-content>
+        </nz-comment>
+    </div>
+</div>
